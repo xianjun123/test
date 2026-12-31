@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07091b">
+<title>持续进化 · 不止于代码 | Xianjun 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mono:ui-monospace,Consolas,monospace;--a:#73fff2;--b:#da93ff}
+body{margin:0;background:#060819;color:#d4dbf5;font:clamp(16px,1.28vw,23px)/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,a,summary{color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button,a{border:none;background:none;font:600 14px/1.5 var(--mono);padding:10px}
+button:hover,a:hover,summary:hover{color:var(--a)}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;z-index:4;background:#07091bef;padding:calc(5px + env(safe-area-inset-top)) 3vw 5px}
+header a{margin-right:auto;color:var(--a);letter-spacing:1px}
+#progress{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#9979ff,#ff84cd,#66ffec);box-shadow:0 0 10px #65fff1}
+dialog{border:1px solid #ffffff33;border-radius:24px;background:#10142b;width:min(90vw,390px);max-height:80vh}
+dialog::backdrop{background:#030414ca;backdrop-filter:blur(8px)}
+dialog a{display:block;border-top:1px solid #ffffff17}
+nav{position:fixed;right:1.5vw;top:50%;transform:translateY(-50%);z-index:3}
+nav a{display:block;width:35px;text-align:center;color:#8891b7;font-size:12px;padding:6px}
+[aria-current=true]{color:#62fff2;background:#5affe71c;border-radius:10px}
+section{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;justify-content:center;flex-direction:column;padding:calc(85px + env(safe-area-inset-top)) max(8vw,(100vw - 1320px)/2) calc(48px + env(safe-area-inset-bottom));scroll-snap-align:start}
+section:before,section:after{content:"";position:absolute;pointer-events:none;z-index:-2;inset:0}
+section:before{background:radial-gradient(ellipse at 14% 10%,#34307966,transparent 55%),radial-gradient(ellipse at 85% 66%,#7613aa55,transparent 48%),#060819;background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--a) 17%,transparent),transparent 55%),radial-gradient(ellipse at 86% 60%,color-mix(in srgb,var(--b) 26%,transparent),transparent 52%),#060819}
+section:after{background:radial-gradient(#fff6 .7px,transparent 1px) 0 0/83px 73px,radial-gradient(#fff4 .6px,transparent 1px) 17px 13px/47px 59px;opacity:.5}
+section:nth-child(2){--a:#94acff;--b:#995aff}
+section:nth-child(3),section:nth-child(4){--b:#147ffe}
+#people,#skills{--a:#ff9de4;--b:#a55bff}
+#debug{--a:#ffbd77;--b:#f83574}
+#ai{--a:#80ffac;--b:#933dff}
+#voice,#docs{--a:#afbaff;--b:#715cff}
+#future{--a:#64ffbb;--b:#009acd}
+nav{max-height:80vh;overflow:auto}
+.chart button:nth-child(-n+6) i{background:linear-gradient(#b9aaff,#6437bc)}
+.chart button:nth-child(7){border-left:1px dashed #83fff8}
+.halves{display:grid;grid-template-columns:1fr 1fr;font:600 clamp(11px,1vw,15px)/1.7 var(--mono);color:#b9aaff;text-align:center;margin:1em 0}
+.halves span+span{color:var(--a)}
+section:last-child{--a:#ffdc91;--b:#ff78c5}
+small,code,output{font:600 13px/1.7 var(--mono);color:var(--a);letter-spacing:1px}
+h1,h2,h3{color:white;margin:.35em 0;line-height:1.2;letter-spacing:-.035em}
+h1{font-size:clamp(42px,6.9vw,116px)}
+h2{font-size:clamp(32px,4vw,68px);margin-bottom:.62em}
+h3{font-size:1.2em}
+p{max-width:48em;margin:.55em 0}
+em,strong{font-style:normal;background:linear-gradient(110deg,var(--a),#b5bbff,var(--b));background-clip:text;-webkit-background-clip:text;color:transparent}
+strong{font:900 clamp(86px,10vw,176px)/1 Arial;letter-spacing:-.07em;padding-right:.09em}
+.split,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.split{align-items:center;gap:4vw}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,details,.panel{border-radius:20px;background:linear-gradient(125deg,#ffffff10,#080c24ac);border:1px solid #ffffff24;padding:1.3em;box-shadow:inset 0 1px #ffffff0d}
+article p:last-child{margin-bottom:0}
+blockquote{margin:1.4em 0 0;border-left:3px solid var(--a);padding-left:1em;color:white;font-size:1.12em}
+.note{font-size:.86em;color:#b1bada}
+.pill{display:inline-block;border:1px solid #ffffff40;background:#ffffff0a;border-radius:40px;padding:12px 22px;margin-top:1em}
+.orb{width:100%;max-width:65vh;aspect-ratio:1;justify-self:center;position:relative;background:radial-gradient(closest-side,#12132d 38%,#6432e552,transparent)}
+canvas{width:100%;height:100%;position:absolute;inset:0}
+.orb:before,.orb:after{content:"";position:absolute;inset:10% -2%;border:1px solid #92edff70;border-radius:50%;transform:rotate(-30deg)}
+.orb:after{inset:35% -6%;border-color:#ef82ff8c;transform:rotate(30deg)}
+.orb span{position:absolute;inset:0;display:grid;place-items:center;color:white;font:900 clamp(50px,7vw,118px) Arial;letter-spacing:-.07em;text-shadow:0 0 32px #6664ff}
+.timeline{border-left:2px solid #837bea77;padding-left:1.6em;margin-left:8px}
+.timeline div{position:relative;padding:.65em 0}
+.timeline div:before{content:"";position:absolute;left:calc(-1.6em - 8px);top:1.2em;width:14px;height:14px;background:var(--a);border-radius:50%;box-shadow:0 0 18px var(--a)}
+.chart{display:flex;height:clamp(160px,25vh,320px);align-items:stretch;margin-top:1em;background:repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 20%)}
+.chart button{padding:0;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:12px;gap:5px}
+.chart i{height:var(--value);width:60%;border-radius:6px;background:linear-gradient(var(--a),#514cff)}
+.chart [aria-pressed=true] i{background:linear-gradient(#ffe191,#ff4dba);box-shadow:0 0 18px #ff70ad77}
+details{padding:0 1em;align-self:start}
+summary{padding:.85em 0;font-weight:bold;color:white;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;color:var(--a)}
+details[open] summary:after{content:"−"}
+details p{border-top:1px solid #ffffff21;padding:1em 0;margin:0}
+.rows p{padding:.66em 0;margin:0;border-bottom:1px solid #ffffff20}
+b{color:var(--a)}
+.rows b{display:inline-block;min-width:6em}
+.version{border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#071529 42%,#27fbd944 55%,transparent 68%)}
+.version strong{font-size:clamp(58px,8vw,130px)}
+#intro{position:fixed;inset:0;background:#060819;z-index:8;text-align:center;align-content:center}
+#intro code{display:block;width:27ch;white-space:nowrap;overflow:hidden;margin:0 auto;letter-spacing:0;animation:type 1s steps(27)}
+@keyframes type{from{width:0}}
+@keyframes rise{from{opacity:.2;transform:translateY(18px)}}
+@keyframes drift{to{transform:scale(1.22) translate(-4%,3%)}}
+html.live{scroll-behavior:smooth}
+.live section:before{animation:drift 9s infinite alternate ease-in-out}
+.live .active>:not(canvas){animation:rise .55s both}
+@media(min-width:901px){html{scroll-snap-type:y proximity}}
+@media(max-width:900px){
+nav{display:none}
+.split,.grid{grid-template-columns:1fr;gap:14px}
+section{padding-inline:max(6vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+.orb{grid-row:1;width:min(66vw,34svh,340px)}
+.version{width:min(60vw,300px);margin:auto}
+h1{font-size:clamp(40px,11vw,70px)}
+article,.panel{padding:1em}
+header button,header a{font-size:12px;padding:11px 7px}
+.rows b{display:block}
+.chart button{font-size:11px}
+}
+@media(max-width:370px){header a{letter-spacing:0}#full{display:none}.chart button{font-size:10px}}
+@media print{header,nav,#intro,.pill{display:none}section{break-before:page;min-height:0;padding:1cm;print-color-adjust:exact}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<div id="intro" hidden><code>&gt; boot annual_review.2026 ▌</code><button class="pill">跳过启动 →</button></div>
+<header><a href="#home">XJ / 26</a><output id="page">01 / 12</output><button id="motion">动效</button><button id="full" hidden>全屏</button><button id="menu">☰ 目录</button><div id="progress"></div></header>
+<dialog aria-label="章节目录"><button id="close">关闭 ×</button></dialog>
+<nav aria-label="章节导航"></nav>
+<main>
+<section id="home" data-name="年度档案">
+<div class="split">
+<div><small>SWIRE　/　DEVELOPER ARCHIVE</small>
+<h1>持续进化<br><em>不止于代码</em></h1>
+<code>BEYOND THE CODE　_</code>
+<p>太古项目 · 2026 年度回顾与展望<br>Xianjun　/　后端开发</p>
+<a class="pill" href="#journey">五年历程 ↓</a> <a class="pill" href="#numbers">Copilot 专题 ↗</a></div>
+<div class="orb"><canvas aria-hidden="true"></canvas><span>2026</span></div>
+</div>
+</section>
+<section id="journey" data-name="五年历程">
+<div class="split"><div><small>02　/　GIT LOG</small>
+<h2>在太古的<br><em>第五个年头</em></h2>
+<p>从前线员工工作平台到 PMP 租赁系统，换了业务场景，也换了看问题的角度。以前接到需求，先想怎么写；现在还会多问一句，谁会用这个结果做什么决定？</p></div>
+<div class="timeline">
+<div><code>2022 · INITIAL COMMIT</code><h3>加入太古项目</h3>从项目面试到融入团队，逐步熟悉客户的工作方式。</div>
+<div><code>01 / FRONTLINE</code><h3>前线员工工作平台</h3>在与本地及香港客户的交流中，练习把开发思路讲成对方熟悉的工作流程。</div>
+<div><code>02 / PMP</code><h3>PMP 租赁系统</h3>从一份租约出发，把营业额、租金、账单和报表逐渐串在一起。</div>
+<div><code>2026 · HEAD</code><h3>从实现规则，到解释结果</h3></div>
+</div></div>
+</section>
+<section id="numbers" data-name="年度数据">
+<small>03　/　JIRA × COPILOT</small><h2>从 7 月起，<em>开发节奏有了变化</em></h2>
+<div class="split"><div><strong id="total">300</strong><h3>张 PMPL 工单由我转入审核</h3>
+<p>7 月开始，我使用太古提供的 GitHub Copilot 辅助开发。上半年月均转审 <b>16.3 张</b>，下半年达到 <b>33.7 张</b>。下半年每个月的转审量都超过了上半年的单月最高值。</p>
+<p class="note">按年内首次由我转审的月份去重，含子任务及修复。任务大小、拆分方式和项目阶段都会影响数量，不能用转审增幅直接衡量 AI 节省的工时。</p></div>
+<div class="panel"><output id="month" aria-live="polite">10 月 · 43 张</output><div class="chart" aria-label="每月转审数量"></div>
+<div class="halves"><span>1–6 月 · 98 张</span><span>7–12 月 · 202 张</span></div>
+<h3>下半年转审量为上半年的 <b>2.06 倍</b></h3>
+<p class="note">虚线标记 7 月启用 Copilot，点击柱形查看月份。</p></div></div>
+</section>
+<section id="ai" data-name="Copilot 辅助开发">
+<small>04　/　COPILOT IN PRACTICE</small><h2>省下来的时间，<em>来自哪些步骤？</em></h2>
+<p>拿报表开发来说，以前每接一张工单，我都要先找同类实现，再逐层确认参数传递，最后逐项核对导出结果。现在我让 Copilot 先整理线索，再带着具体问题读代码。</p>
+<div class="grid three">
+<article><code>01 / TRACE</code><h3>更快找到改动点</h3>从报表入口追到数据查询和文件生成，先请 AI 标出筛选条件在哪一层生效。我重点确认楼宇、负责组和权限范围是否一致。</article>
+<article><code>02 / CODE</code><h3>少写重复代码</h3>参考已有报表，让 Copilot 起草相似的字段映射和参数处理。我把精力放在不一样的部分，例如一份租约对应多条计租规则时，如何完整展示。</article>
+<article><code>03 / VERIFY</code><h3>更快定位差异</h3>把导出文件交给比对工具，先列出有差异的行列，再回到业务规则判断原因。排查时可以直接讨论具体差异，不用从头逐行翻表。</article>
+</div>
+<blockquote>对我来说，提效最明显的地方是少花时间找代码、抄结构、对表格，多留时间判断业务结果是否正确。</blockquote>
+</section>
+<section id="skills" data-name="Skill 优化">
+<small>05　/　SKILL ENGINEERING</small><h2>把反复交代的要求，<em>写进 Skill</em></h2>
+<div class="split"><div><p>刚开始用 AI，遇到相似的问题，仍要重复解释项目结构、允许修改的范围和预期结果。后来我把这些要求整理成 Copilot 可以复用的任务说明，也就是 Skill。</p>
+<p>优化重点是让 AI 知道什么时候该停。例如，请它查明报表差异时，先给出证据，等确认后再改代码。</p>
+<code>任务边界 → 执行步骤 → 验收依据</code></div>
+<div class="grid" style="grid-template-columns:1fr">
+<details open><summary>01　局部修改：少绕路</summary><p>限定相关文件和调用路径，集中完成修改，再按影响范围验证，避免小改动也反复搜索整套工程、重复启动编译。</p><code>pmp-gpt-focused-edit</code></details>
+<details><summary>02　报表核对：给出位置</summary><p>支持 Excel、TXT、CSV 之间的内容比对。输出具体差异位置和检查局限，不修改原始文件。</p><code>pmp-compare-excel-txt</code></details>
+<details><summary>03　代码迁移：保留业务规则</summary><p>将 C# 转 Java、SQL Server 存储过程转 MySQL 分开处理。对照原逻辑逐项检查条件、依赖和调用关系，避免只完成语法转换。</p></details>
+</div></div>
+</section>
+<section id="docs" data-name="Confluence 文档">
+<small>06　/　COPILOT × CONFLUENCE</small><h2>代码写完，<em>还要让别人读得懂</em></h2>
+<p>我参与编写的四篇 Confluence 文档，分别回答了接口怎么调用、系统之间怎样传递数据。AI 帮我整理结构和英文初稿，我负责把说明与实际实现或设计逐项对照。</p>
+<div class="grid">
+<article><code>11 月　/　API SPECIFICATIONS</code><h3>两份报表接口说明</h3>
+<p><b>Shop Group Expiry</b>：从请求参数、示例到响应结构，按调用顺序整理。</p>
+<p><b>Tenant Profile Summary Enhanced</b>：把查询和生成报表两种模式分开说明，让对接同事知道各自需要哪些参数。</p>
+<p class="note">AI 辅助整理字段和示例；我核对必填项、模式差异及返回结果。</p></article>
+<article><code>12 月　/　INTEGRATION DESIGN</code><h3>两份 HitPoint VAT 对接设计</h3>
+<p><b>接口表与回写逻辑</b>：说明业务数据何时写入、收到结果后如何更新。</p>
+<p><b>定时集成设计</b>：梳理组件职责、数据流向、任务调度和通知安排。</p>
+<p class="note">AI 辅助梳理步骤和术语；我确认系统边界与执行顺序。对接仍在设计阶段。</p></article>
+</div>
+<p class="note">遵守太古及公司的保密要求，仅在获准的工具和数据范围内使用 AI。</p>
+</section>
+<section id="work" data-name="业务地图">
+<small>07　/　PMP SYSTEM MAP</small><h2>一笔租金，<em>经过哪些环节？</em></h2>
+<p class="note">全年工单标题中，113 张提到 Report，71 张提到 Turnover 或 TOR，58 张提到 Billing。关键词可重叠。</p>
+<p>拿到一份营业额数据，后面还要回答三个问题：按什么规则计租？账单如何生成？最终怎样核对？</p>
+<p class="note">点击节点展开我的工作</p>
+<div class="grid">
+<details open><summary><code>01</code>　营业额与计租</summary><p>参与租约层面的营业额录入、楼宇层面的经审计营业额处理，以及营业额租金确认校验、批量预提与 Excel 导出。</p></details>
+<details><summary><code>02</code>　租约与账务</summary><p>跟进租约审批与数据同步，处理租户工单收费、账单生成以及收据编辑相关功能和问题。</p></details>
+<details><summary><code>03</code>　报表中心</summary><p>参与租约到期、租户概况、销售分析与账单对比等报表的数据准备、文件生成或问题修复。</p></details>
+<details><summary><code>04</code>　系统集成</summary><p>跟进 IAR 结算信息传递、EAI 数据同步。年底开始设计 VAT 与 Hit Point 的对接方案，考虑接口调用、定时推送和拉取、邮件通知。</p></details>
+<details><summary><code>05</code>　权限与筛选</summary><p>调整租户概况报表的楼宇及负责组筛选，并在三类报表的下载描述中补充负责组信息，让使用人能回看导出范围。</p></details>
+<details><summary><code>06</code>　验收与生产支持</summary><p>跟进开发、验收及生产环境反馈，包括租户概况报表无法生成、租约审批前数据同步，以及报表参数和显示差异。</p></details>
+</div>
+</section>
+<section id="people" data-name="客户沟通">
+<small>08　/　HUMAN INTERFACE</small><h2>一列 T/O%，<em>两种看法</em></h2>
+<div class="grid"><article><code>DEVELOPER / 开发视角</code><h3>这一列有值，比例也正确。</h3><p>如果只检查取出的比例和显示格式，很容易觉得这张租约到期报表没有问题。</p></article>
+<article><code>BUSINESS / 业务视角</code><h3>其余的计租规则，去哪里了？</h3><p>一份租约可能有多条营业额租金规则。只显示其中一条，拿着报表的人就看不到全貌。</p></article></div>
+<blockquote>这次修复让我记住：数字正确，和信息完整，是两件事。</blockquote>
+<p>和本地、香港客户沟通时，我逐渐习惯先从一份租约或一个操作场景讲起，再解释系统设计。写说明文档时，也更在意对方能否照着例子核对结果。</p>
+</section>
+<section id="debug" data-name="现场难处">
+<small>09　/　DEBUG LOG</small><h2>现场最费心的，<em>是判断</em></h2>
+<div class="grid three">
+<article><code>01　/　DIFF</code><h3>新旧结果不一致</h3><p>两张报表看起来只差一行，背后可能涉及租约版本、楼宇范围或生效期间。要判断是不是缺陷，得先弄清两边比较的是不是同一批数据。</p></article>
+<article><code>02　/　CONTEXT</code><h3>几件事同时找上门</h3><p>计租逻辑刚理到一半，验收反馈和现场支持又来了。难处在于既要回应眼前的问题，也要给复杂判断留出完整的思考时间。</p></article>
+<article><code>03　/　CACHE</code><h3>经验也有保质期</h3><p>熟悉系统以后，很容易用以前的答案解释今天的问题。遇到例外时，我会提醒自己再问一句：这次的前提变了吗？</p></article>
+</div>
+</section>
+<section id="voice" data-name="想法与诉求">
+<small>10　/　ONE ON ONE</small><h2>驻场之外，<em>想多一点连接</em></h2>
+<div class="grid">
+<article><h3>和客户，多聊一步背景</h3>希望有更多机会听到需求最初的使用场景。知道客户拿这份报表要做什么判断，开发时就更容易把握重点。</article>
+<article><h3>和团队，多一点共识</h3>当开发、验收和临时支持碰在一起，希望大家对优先顺序有相近的判断，也给需要深入分析的工作留些空间。</article>
+<article><h3>和同行，多交换些经验</h3>想听听其他项目怎样处理类似的业务难题，也期待公司在合规使用 AI 工具、交流实践经验方面给予支持。</article>
+<article><h3>和公司，保持双向反馈</h3>长期驻场，日常接触最多的是客户。希望和公司有更多交流，让业务积累、客户信任和日常支持也能得到看见与认可。</article>
+</div>
+<blockquote>站在公司的角度，您觉得我这几年最值得保留的优势是什么？</blockquote>
+</section>
+<section id="future" data-name="明年展望">
+<div class="split"><div class="version"><small>VERSION　2026 →</small><strong>2027</strong><code>NEXT RELEASE</code></div>
+<div><small>11　/　OUTLOOK</small><h2>明年，<em>把视野放宽</em></h2>
+<div class="rows">
+<p><b>业务理解</b>从租赁往账务多看一步，理解不同岗位如何使用同一份数据。</p>
+<p><b>技术视野</b>借系统对接的机会，更多考虑一处变化对上下游的影响。</p>
+<p><b>AI 探索</b>继续打磨常用 Skill，关注 AI 能否减少返工、让代码和文档更容易核对。</p>
+<p><b>沟通协作</b>面对不确定的问题，把已知情况、待确认的部分和影响说清楚。</p>
+<p><b>长期成长</b>保持对其他团队和技术方向的好奇，给熟悉的工作带来新视角。</p>
+</div></div></div>
+</section>
+<section id="end" data-name="未完待续">
+<div class="split"><div><small>12　/　TO BE CONTINUED</small><h2>保持好奇<br><em>持续进化。</em></h2>
+<p>五年前，我在学习怎样把前线同事的需求写进系统。今天，我也在学习怎样把系统里的一个数字，讲回他们熟悉的业务。</p>
+<p>谢谢这一路的信任与支持。接下来，也想听听您对我下一步成长的建议。</p>
+<code>while (passion) { learn(); create(); evolve(); }</code><br>
+<a class="pill" href="#home">↑　返回首页</a></div>
+<div class="orb"><canvas aria-hidden="true"></canvas><span>2027</span></div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const sections=[...document.querySelectorAll('section')];
+const dialog=$('dialog'), intro=$('#intro'), motion=$('#motion');
+const pad=n=>String(n).padStart(2,'0');
+const links=sections.map((s,i)=>{
+  const a=document.createElement('a');
+  a.href='#'+s.id;
+  a.textContent=pad(i+1);
+  a.title=s.dataset.name;
+  $('nav').append(a);
+  const entry=a.cloneNode(true);
+  entry.textContent+='　'+a.title;
+  entry.onclick=()=>dialog.close();
+  dialog.append(entry);
+  return [a,entry];
+});
+$('#menu').onclick=()=>dialog.showModal();
+$('#close').onclick=()=>dialog.close();
+const full=$('#full');
+if(document.fullscreenEnabled){
+  full.hidden=false;
+  full.onclick=async()=>{
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{full.textContent='全屏不可用'}
+  };
+  document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'退出':'全屏';
+}
+const counts=[22,10,13,14,15,24,32,30,29,43,35,33];
+const sum=counts.reduce((x,y)=>x+y,0);
+const peak=Math.max(...counts);
+const bars=counts.map((n,i)=>{
+  const bar=document.createElement('button');
+  bar.innerHTML=`${n}<i style="--value:${n/peak*72}%"></i>${pad(i+1)}`;
+  bar.setAttribute('aria-label',`${i+1}月 ${n}张`);
+  bar.onclick=()=>{
+    bars.forEach(b=>b.setAttribute('aria-pressed',String(b===bar)));
+    $('#month').textContent=`${i+1} 月 · ${n} 张 · 占全年 ${(100*n/sum).toFixed(1)}%`;
+  };
+  $('.chart').append(bar);
+  return bar;
+});
+bars[counts.indexOf(peak)].click();
+let live=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=-1,started=0,frame=0,last=0;
+const canvases=[...document.querySelectorAll('canvas')];
+function draw(canvas,t){
+  const size=Math.min(1200,Math.round(canvas.clientWidth*(devicePixelRatio||1)));
+  if(!size)return;
+  if(canvas.width!==size)canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(size/600,0,0,size/600,size/2,size/2);
+  ctx.clearRect(-300,-300,600,600);
+  const final=canvas===canvases[1];
+  const colors=final?['#ffd678','#ff78be','#fff5cf']:['#58fff6','#ab83ff','#ff8bdd'];
+  ctx.rotate(-.38);
+  for(let j=0;j<44;j++){
+    const angle=j/44*Math.PI*2+t*.00028;
+    ctx.beginPath();
+    ctx.strokeStyle=colors[Math.floor(j/15)];
+    ctx.globalAlpha=.36;
+    for(let k=0;k<=88;k++){
+      const u=k/88*Math.PI*2;
+      const r=198+48*Math.sin(3*u+angle)+14*Math.cos(5*u-angle);
+      const x=r*Math.cos(u),y=r*Math.sin(u)*.86+28*Math.cos(angle);
+      ctx.lineTo(x,y);
+      if(k%4===0)ctx.fillRect(x,y,2.6,2.6);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha=.85;
+  for(let k=0;k<260;k++){
+    const a=k*2.4+t*.00014,r=158+k%134;
+    ctx.fillStyle=colors[k%3];
+    ctx.fillRect(r*Math.cos(a),r*Math.sin(a),k%3+1,k%3+1);
+  }
+}
+function animate(t){
+  const canvas=sections[current].querySelector('canvas');
+  const counting=current===2&&live&&t-started<1000;
+  if(current===2)$('#total').textContent=counting?Math.round(sum*(1-(1-Math.max(0,t-started)/1000)**3)):sum;
+  if(canvas&&(!live||t-last>=40)){
+    draw(canvas,live?t:0);
+    last=t;
+  }
+  if(live&&(canvas||counting))frame=requestAnimationFrame(animate);
+}
+function refresh(){
+  cancelAnimationFrame(frame);
+  last=-100;
+  animate(performance.now());
+}
+function update(){
+  let next=0;
+  sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.45)next=i});
+  $('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
+  if(current===next)return;
+  current=next;
+  started=performance.now();
+  $('#page').textContent=pad(next+1)+' / '+sections.length;
+  sections.forEach((s,i)=>{
+    s.classList.toggle('active',i===next);
+    links[i].forEach(a=>a.setAttribute('aria-current',String(i===next)));
+  });
+  refresh();
+}
+function setMotion(){
+  document.documentElement.classList.toggle('live',live);
+  motion.textContent=live?'动效开':'动效关';
+  motion.setAttribute('aria-pressed',String(live));
+}
+motion.onclick=()=>{live=!live;setMotion();refresh()};
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',()=>{update();refresh()});
+document.querySelectorAll('details').forEach(d=>d.ontoggle=update);
+addEventListener('keydown',e=>{
+  if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='Escape')intro.hidden=true;
+  const direction={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(direction)sections[current+direction]?.scrollIntoView();
+});
+if(live&&!location.hash){
+  intro.hidden=false;
+  intro.querySelector('button').onclick=()=>intro.hidden=true;
+  setTimeout(()=>intro.hidden=true,1350);
+}
+setMotion();
+update();
+</script>
+</body>
+</html>
